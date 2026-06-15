@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Tailwind 4 Theme Configuration - Dark Mode
+   ============================================================================ */
+
+@theme {
+  --color-background: rgb(10 14 23);
+  --color-foreground: rgb(229 231 235);
+  --color-card: rgb(17 24 39);
+  --color-card-foreground: rgb(229 231 235);
+  --color-popover: rgb(17 24 39);
+  --color-popover-foreground: rgb(229 231 235);
+  --color-primary: rgb(59 130 246);
+  --color-primary-foreground: rgb(10 14 23);
+  --color-secondary: rgb(139 92 246);
+  --color-secondary-foreground: rgb(255 255 255);
+  --color-accent: rgb(34 197 94);
+  --color-accent-foreground: rgb(10 14 23);
+  --color-destructive: rgb(239 68 68);
+  --color-destructive-foreground: rgb(255 255 255);
+  --color-warning: rgb(245 158 11);
+  --color-warning-foreground: rgb(10 14 23);
+  --color-success: rgb(34 197 94);
+  --color-success-foreground: rgb(255 255 255);
+  --color-muted: rgb(107 114 128);
+  --color-muted-foreground: rgb(229 231 235);
+  --color-border: rgb(31 41 55);
+  --color-input: rgb(17 24 39);
+  --color-ring: rgb(59 130 246);
+}
+
+/* ============================================================================
+   Base Styles
+   ============================================================================ */
+
+@layer base {
+  body {
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+/* ============================================================================
+   Custom Component Classes
+   ============================================================================ */
+
+@layer components {
+  .card-elegant {
+    border-radius: 0.75rem;
+    background-color: rgb(var(--color-card) / 1);
+    color: rgb(var(--color-card-foreground) / 1);
+    border: 1px solid rgb(var(--color-border) / 1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, rgb(var(--color-primary) / 1), rgb(var(--color-secondary) / 1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+  }
+
+  .glow-accent {
+    box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.2);
+  }
+
+  .glow-destructive {
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.2);
+  }
+
+  /* Animation classes */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 15s ease infinite;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .scale-up {
+    animation: scaleUp 0.3s ease-out;
+  }
+
+  .spin-smooth {
+    animation: spinSmooth 1s linear infinite;
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes spinSmooth {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ============================================================================
+   Scrollbar Styling
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgb(var(--color-background) / 1);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--color-muted) / 1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--color-primary) / 0.5);
+}
+
+* {
+  scrollbar-color: rgb(107 114 128) rgb(10 14 23);
+  scrollbar-width: thin;
+}
